@@ -1,0 +1,6 @@
+split,overlap_category,n_queries,percentage
+UCI_spatial_holdout,Near-complete overlap,34919,99.6148798995835
+UCI_spatial_holdout,Partial overlap,135,0.3851201004165
+CTA_transfer,Near-complete overlap,259,76.1764705882353
+CTA_transfer,No overlap,36,10.5882352941176
+CTA_transfer,Partial overlap,45,13.2352941176471

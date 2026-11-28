@@ -1,0 +1,23 @@
+STEP 10B: METHODOLOGICAL INTERPRETATION
+
+Only eligible fully covered queries are evaluated.
+Training footprints use the union of original polygons.
+Near-complete overlap is defined as at least 99.99 percent.
+No overlap means zero intersecting geographic area.
+Zero area overlap does not exclude boundary contact.
+
+Spatial block separation does not guarantee disjoint query footprints.
+Geographic overlap does not by itself establish direct target leakage.
+Incident memberships may count the same incident across multiple queries.
+Shared percentages are undefined for zero-crime queries.
+Cross-validation incident sharing was not directly quantified.
+
+Positive mobility gains favor augmented models.
+Station-weighted results give each station equal weight.
+Stations and query sizes are not necessarily independent.
+Overlap categories may differ in location, size and crime distribution.
+Results are descriptive and exploratory, not causal.
+Transfer is within Chicago and does not establish external geographic generalization.
+
+No models were retrained.
+Archived model results were not modified.

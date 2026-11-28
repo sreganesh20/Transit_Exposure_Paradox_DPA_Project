@@ -1,0 +1,3 @@
+split,n_queries,zero_crime_queries,positive_crime_queries,mean_shared_pct,min_shared_pct,median_shared_pct,all_incidents_shared,no_incidents_shared,queries_with_unseen_incidents,total_incident_memberships,shared_incident_memberships,unseen_incident_memberships,pooled_shared_pct
+UCI_spatial_holdout,35054,58,34996,99.9968524839489,95.4058821116535,100,34869,0,127,265855681,265833216,22465,99.9915499266687
+CTA_transfer,340,0,340,84.2896703253771,0,100,262,36,78,443942,397560,46382,89.5522388059702

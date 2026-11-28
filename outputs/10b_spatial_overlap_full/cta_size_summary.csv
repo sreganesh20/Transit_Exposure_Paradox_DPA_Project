@@ -1,0 +1,4 @@
+query_halfwidth_m,n_queries,mean_overlap_pct,no_overlap,partial_overlap,near_complete_overlap
+250,119,82.3360570638172,18,10,91
+500,113,85.728159885348,10,17,86
+750,108,87.2904781567264,8,18,82

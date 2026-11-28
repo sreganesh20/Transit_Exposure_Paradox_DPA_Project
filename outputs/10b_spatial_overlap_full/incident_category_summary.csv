@@ -1,0 +1,6 @@
+split,overlap_category,n_queries,mean_shared_pct,total_incident_memberships,shared_incident_memberships,unseen_incident_memberships
+UCI_spatial_holdout,Near-complete overlap,34919,100,263184656,263184656,0
+UCI_spatial_holdout,Partial overlap,135,99.184070579807,2671025,2648560,22465
+CTA_transfer,Near-complete overlap,259,100,353283,353283,0
+CTA_transfer,No overlap,36,0,22681,0,22681
+CTA_transfer,Partial overlap,45,61.2997313472935,67978,44277,23701

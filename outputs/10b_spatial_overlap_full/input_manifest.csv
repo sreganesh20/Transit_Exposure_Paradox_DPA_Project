@@ -1,0 +1,8 @@
+input_name,file_path,file_size_bytes,md5
+raw_uci,data/raw/uci/Datasets/Range-Queries-Aggregates.csv,23028014,6a2ddc9527389078d230b76705312037
+workload,data/processed/08_full_workload_2024.csv,77816719,20ec188798d096f2dcbe5c82ed69e3aa
+crimes,data/processed/chicago_crimes_2024_clean.csv,15712885,4645137f9636a58fc2020b3062838338
+stations,data/processed/station_crime_ridership_2024.csv,42003,a29d3579de4b98e13116b0e50745d585
+folds,outputs/09a_ml_framework_full/spatial_folds.csv,411,5483064577883d2359d8a6e640fbc689
+predictions,outputs/09a_ml_framework_full/final_predictions.csv,25943475,a84ccca8fe08660672f6fc2b0d924741
+metrics,outputs/09a_ml_framework_full/final_metrics.csv,1671,6268a04c39428c13533d49ef03d0971a
