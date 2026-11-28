@@ -1,0 +1,5 @@
+input,path,bytes,md5
+rankings,data/processed/station_crime_ridership_2024.csv,42003,a29d3579de4b98e13116b0e50745d585
+stations,data/processed/cta_station_ridership_2024.csv,7666,277a52ec097af54a7c9a581504a68d28
+crimes,data/processed/chicago_crimes_2024_clean.csv,15712885,4645137f9636a58fc2020b3062838338
+boundary,data/Boundaries_-_City_20261121.geojson,497543,643f9157891cdd9a0827e026ff4ff941

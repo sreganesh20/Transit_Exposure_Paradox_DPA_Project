@@ -1,0 +1,9 @@
+Step 10C: descriptive station-query ranking sensitivity
+Near-complete coverage means >=99.99% of polygon area inside the 2026 Chicago boundary proxy.
+Original observed counts are retained; no missing crimes are imputed.
+Full-year sensitivity uses 366 reporting days; this does not establish continuous station operation.
+Ranks use minimum ties; top ten uses station ID to break ties.
+Common populations are reranked at each radius.
+Counts can overlap across stations; entries are not person-time or individual crime risk.
+Same-year descriptive analysis; no causal or forecasting interpretation.
+Absolute rank shifts depend on population size.

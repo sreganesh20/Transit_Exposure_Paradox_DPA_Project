@@ -1,0 +1,4 @@
+query_radius_m,stations,eligible,partial,outside,mean_coverage,common_eligible,eligible_full_year
+250,142,120,4,18,85.6342303473787,110,119
+500,142,116,9,17,85.5344351377275,110,115
+750,142,110,17,15,85.0879516458388,110,109
