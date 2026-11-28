@@ -3,3 +3,6 @@
 
 /10c_coverage_aware_rankings.R -text
 /outputs/10c_coverage_aware_rankings/** -text
+
+/10d_count_bias_robustness.R -text
+/outputs/10d_count_bias_robustness/** -text

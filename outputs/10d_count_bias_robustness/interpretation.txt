@@ -1,0 +1,4 @@
+Exploratory count-scale sensitivity; archived predictions unchanged.
+Smearing factors estimated from pooled training OOF residuals after tuning; not independent calibration.
+Spatial overlap and workload shift limit generalization. Global smearing assumes transferable residual distribution; not guaranteed to improve MAE or RMSE.
+Count bands are descriptive outcome strata; prediction bins are fixed log1p intervals. No new inferential claims or retraining.
