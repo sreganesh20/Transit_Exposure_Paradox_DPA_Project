@@ -1,0 +1,361 @@
+population,query_radius_m,metric,position,station_id,station_name,rank
+original,250,raw,1,41700,Washington/Wabash,1
+original,250,raw,2,40370,Washington,2
+original,250,raw,3,41090,Monroe,3
+original,250,raw,4,41660,Lake,4
+original,250,raw,5,40330,Grand,5
+original,250,raw,6,40790,Monroe,6
+original,250,raw,7,40260,State/Lake,7
+original,250,raw,8,40560,Jackson,8
+original,250,raw,9,40070,Jackson,9
+original,250,raw,10,40850,Harold Washington Library-State/Van Buren,10
+original,250,adjusted,1,41140,King Drive,1
+original,250,adjusted,2,40130,51st,2
+original,250,adjusted,3,41080,47th,3
+original,250,adjusted,4,40940,Halsted,4
+original,250,adjusted,5,40290,Ashland/63rd,5
+original,250,adjusted,6,40720,Cottage Grove,6
+original,250,adjusted,7,40970,Cicero,7
+original,250,adjusted,8,40150,Pulaski,8
+original,250,adjusted,9,40920,Pulaski,9
+original,250,adjusted,10,41270,43rd,10
+original,500,raw,1,40370,Washington,1
+original,500,raw,2,40260,State/Lake,2
+original,500,raw,3,40790,Monroe,3
+original,500,raw,4,41660,Lake,4
+original,500,raw,5,41090,Monroe,5
+original,500,raw,6,41700,Washington/Wabash,6
+original,500,raw,7,40380,Clark/Lake,7
+original,500,raw,8,40330,Grand,8
+original,500,raw,9,40680,Adams/Wabash,9
+original,500,raw,10,40070,Jackson,10
+original,500,adjusted,1,41140,King Drive,1
+original,500,adjusted,2,40940,Halsted,2
+original,500,adjusted,3,41080,47th,3
+original,500,adjusted,4,41270,43rd,4
+original,500,adjusted,5,41710,Damen,5
+original,500,adjusted,6,40300,Indiana,6
+original,500,adjusted,7,40130,51st,7
+original,500,adjusted,8,40920,Pulaski,8
+original,500,adjusted,9,40720,Cottage Grove,9
+original,500,adjusted,10,40600,Kostner,10
+original,750,raw,1,40260,State/Lake,1
+original,750,raw,2,41660,Lake,2
+original,750,raw,3,40380,Clark/Lake,3
+original,750,raw,4,40370,Washington,4
+original,750,raw,5,40330,Grand,5
+original,750,raw,6,40790,Monroe,6
+original,750,raw,7,41700,Washington/Wabash,7
+original,750,raw,8,41090,Monroe,8
+original,750,raw,9,40730,Washington/Wells,9
+original,750,raw,10,41450,Chicago,10
+original,750,adjusted,1,41140,King Drive,1
+original,750,adjusted,2,40940,Halsted,2
+original,750,adjusted,3,41710,Damen,3
+original,750,adjusted,4,40300,Indiana,4
+original,750,adjusted,5,40720,Cottage Grove,5
+original,750,adjusted,6,40920,Pulaski,6
+original,750,adjusted,7,40160,LaSalle/Van Buren,7
+original,750,adjusted,8,40600,Kostner,8
+original,750,adjusted,9,40700,Laramie,9
+original,750,adjusted,10,41080,47th,10
+coverage_aware,250,raw,1,41700,Washington/Wabash,1
+coverage_aware,250,raw,2,40370,Washington,2
+coverage_aware,250,raw,3,41090,Monroe,3
+coverage_aware,250,raw,4,41660,Lake,4
+coverage_aware,250,raw,5,40330,Grand,5
+coverage_aware,250,raw,6,40790,Monroe,6
+coverage_aware,250,raw,7,40260,State/Lake,7
+coverage_aware,250,raw,8,40560,Jackson,8
+coverage_aware,250,raw,9,40070,Jackson,9
+coverage_aware,250,raw,10,40850,Harold Washington Library-State/Van Buren,10
+coverage_aware,250,adjusted,1,41140,King Drive,1
+coverage_aware,250,adjusted,2,40130,51st,2
+coverage_aware,250,adjusted,3,41080,47th,3
+coverage_aware,250,adjusted,4,40940,Halsted,4
+coverage_aware,250,adjusted,5,40290,Ashland/63rd,5
+coverage_aware,250,adjusted,6,40720,Cottage Grove,6
+coverage_aware,250,adjusted,7,40970,Cicero,7
+coverage_aware,250,adjusted,8,40150,Pulaski,8
+coverage_aware,250,adjusted,9,40920,Pulaski,9
+coverage_aware,250,adjusted,10,41270,43rd,10
+coverage_aware,500,raw,1,40370,Washington,1
+coverage_aware,500,raw,2,40260,State/Lake,2
+coverage_aware,500,raw,3,40790,Monroe,3
+coverage_aware,500,raw,4,41660,Lake,4
+coverage_aware,500,raw,5,41090,Monroe,5
+coverage_aware,500,raw,6,41700,Washington/Wabash,6
+coverage_aware,500,raw,7,40380,Clark/Lake,7
+coverage_aware,500,raw,8,40330,Grand,8
+coverage_aware,500,raw,9,40680,Adams/Wabash,9
+coverage_aware,500,raw,10,40070,Jackson,10
+coverage_aware,500,adjusted,1,41140,King Drive,1
+coverage_aware,500,adjusted,2,40940,Halsted,2
+coverage_aware,500,adjusted,3,41080,47th,3
+coverage_aware,500,adjusted,4,41270,43rd,4
+coverage_aware,500,adjusted,5,41710,Damen,5
+coverage_aware,500,adjusted,6,40300,Indiana,6
+coverage_aware,500,adjusted,7,40130,51st,7
+coverage_aware,500,adjusted,8,40920,Pulaski,8
+coverage_aware,500,adjusted,9,40720,Cottage Grove,9
+coverage_aware,500,adjusted,10,40600,Kostner,10
+coverage_aware,750,raw,1,40260,State/Lake,1
+coverage_aware,750,raw,2,41660,Lake,2
+coverage_aware,750,raw,3,40380,Clark/Lake,3
+coverage_aware,750,raw,4,40370,Washington,4
+coverage_aware,750,raw,5,40330,Grand,5
+coverage_aware,750,raw,6,40790,Monroe,6
+coverage_aware,750,raw,7,41700,Washington/Wabash,7
+coverage_aware,750,raw,8,41090,Monroe,8
+coverage_aware,750,raw,9,40730,Washington/Wells,9
+coverage_aware,750,raw,10,41450,Chicago,10
+coverage_aware,750,adjusted,1,41140,King Drive,1
+coverage_aware,750,adjusted,2,40940,Halsted,2
+coverage_aware,750,adjusted,3,41710,Damen,3
+coverage_aware,750,adjusted,4,40300,Indiana,4
+coverage_aware,750,adjusted,5,40720,Cottage Grove,5
+coverage_aware,750,adjusted,6,40920,Pulaski,6
+coverage_aware,750,adjusted,7,40160,LaSalle/Van Buren,7
+coverage_aware,750,adjusted,8,40700,Laramie,8
+coverage_aware,750,adjusted,9,41080,47th,9
+coverage_aware,750,adjusted,10,40130,51st,10
+common,250,raw,1,41700,Washington/Wabash,1
+common,250,raw,2,40370,Washington,2
+common,250,raw,3,41090,Monroe,3
+common,250,raw,4,41660,Lake,4
+common,250,raw,5,40330,Grand,5
+common,250,raw,6,40790,Monroe,6
+common,250,raw,7,40260,State/Lake,7
+common,250,raw,8,40560,Jackson,8
+common,250,raw,9,40070,Jackson,9
+common,250,raw,10,40850,Harold Washington Library-State/Van Buren,10
+common,250,adjusted,1,41140,King Drive,1
+common,250,adjusted,2,40130,51st,2
+common,250,adjusted,3,41080,47th,3
+common,250,adjusted,4,40940,Halsted,4
+common,250,adjusted,5,40290,Ashland/63rd,5
+common,250,adjusted,6,40720,Cottage Grove,6
+common,250,adjusted,7,40150,Pulaski,7
+common,250,adjusted,8,40920,Pulaski,8
+common,250,adjusted,9,41270,43rd,9
+common,250,adjusted,10,41090,Monroe,10
+common,500,raw,1,40370,Washington,1
+common,500,raw,2,40260,State/Lake,2
+common,500,raw,3,40790,Monroe,3
+common,500,raw,4,41660,Lake,4
+common,500,raw,5,41090,Monroe,5
+common,500,raw,6,41700,Washington/Wabash,6
+common,500,raw,7,40380,Clark/Lake,7
+common,500,raw,8,40330,Grand,8
+common,500,raw,9,40680,Adams/Wabash,9
+common,500,raw,10,40070,Jackson,10
+common,500,adjusted,1,41140,King Drive,1
+common,500,adjusted,2,40940,Halsted,2
+common,500,adjusted,3,41080,47th,3
+common,500,adjusted,4,41270,43rd,4
+common,500,adjusted,5,41710,Damen,5
+common,500,adjusted,6,40300,Indiana,6
+common,500,adjusted,7,40130,51st,7
+common,500,adjusted,8,40920,Pulaski,8
+common,500,adjusted,9,40720,Cottage Grove,9
+common,500,adjusted,10,40160,LaSalle/Van Buren,10
+common,750,raw,1,40260,State/Lake,1
+common,750,raw,2,41660,Lake,2
+common,750,raw,3,40380,Clark/Lake,3
+common,750,raw,4,40370,Washington,4
+common,750,raw,5,40330,Grand,5
+common,750,raw,6,40790,Monroe,6
+common,750,raw,7,41700,Washington/Wabash,7
+common,750,raw,8,41090,Monroe,8
+common,750,raw,9,40730,Washington/Wells,9
+common,750,raw,10,41450,Chicago,10
+common,750,adjusted,1,41140,King Drive,1
+common,750,adjusted,2,40940,Halsted,2
+common,750,adjusted,3,41710,Damen,3
+common,750,adjusted,4,40300,Indiana,4
+common,750,adjusted,5,40720,Cottage Grove,5
+common,750,adjusted,6,40920,Pulaski,6
+common,750,adjusted,7,40160,LaSalle/Van Buren,7
+common,750,adjusted,8,40700,Laramie,8
+common,750,adjusted,9,41080,47th,9
+common,750,adjusted,10,40130,51st,10
+coverage_full_year,250,raw,1,41700,Washington/Wabash,1
+coverage_full_year,250,raw,2,40370,Washington,2
+coverage_full_year,250,raw,3,41090,Monroe,3
+coverage_full_year,250,raw,4,41660,Lake,4
+coverage_full_year,250,raw,5,40330,Grand,5
+coverage_full_year,250,raw,6,40790,Monroe,6
+coverage_full_year,250,raw,7,40260,State/Lake,7
+coverage_full_year,250,raw,8,40560,Jackson,8
+coverage_full_year,250,raw,9,40070,Jackson,9
+coverage_full_year,250,raw,10,40850,Harold Washington Library-State/Van Buren,10
+coverage_full_year,250,adjusted,1,41140,King Drive,1
+coverage_full_year,250,adjusted,2,40130,51st,2
+coverage_full_year,250,adjusted,3,41080,47th,3
+coverage_full_year,250,adjusted,4,40940,Halsted,4
+coverage_full_year,250,adjusted,5,40290,Ashland/63rd,5
+coverage_full_year,250,adjusted,6,40720,Cottage Grove,6
+coverage_full_year,250,adjusted,7,40970,Cicero,7
+coverage_full_year,250,adjusted,8,40150,Pulaski,8
+coverage_full_year,250,adjusted,9,40920,Pulaski,9
+coverage_full_year,250,adjusted,10,41270,43rd,10
+coverage_full_year,500,raw,1,40370,Washington,1
+coverage_full_year,500,raw,2,40260,State/Lake,2
+coverage_full_year,500,raw,3,40790,Monroe,3
+coverage_full_year,500,raw,4,41660,Lake,4
+coverage_full_year,500,raw,5,41090,Monroe,5
+coverage_full_year,500,raw,6,41700,Washington/Wabash,6
+coverage_full_year,500,raw,7,40380,Clark/Lake,7
+coverage_full_year,500,raw,8,40330,Grand,8
+coverage_full_year,500,raw,9,40680,Adams/Wabash,9
+coverage_full_year,500,raw,10,40070,Jackson,10
+coverage_full_year,500,adjusted,1,41140,King Drive,1
+coverage_full_year,500,adjusted,2,40940,Halsted,2
+coverage_full_year,500,adjusted,3,41080,47th,3
+coverage_full_year,500,adjusted,4,41270,43rd,4
+coverage_full_year,500,adjusted,5,40300,Indiana,5
+coverage_full_year,500,adjusted,6,40130,51st,6
+coverage_full_year,500,adjusted,7,40920,Pulaski,7
+coverage_full_year,500,adjusted,8,40720,Cottage Grove,8
+coverage_full_year,500,adjusted,9,40600,Kostner,9
+coverage_full_year,500,adjusted,10,40160,LaSalle/Van Buren,10
+coverage_full_year,750,raw,1,40260,State/Lake,1
+coverage_full_year,750,raw,2,41660,Lake,2
+coverage_full_year,750,raw,3,40380,Clark/Lake,3
+coverage_full_year,750,raw,4,40370,Washington,4
+coverage_full_year,750,raw,5,40330,Grand,5
+coverage_full_year,750,raw,6,40790,Monroe,6
+coverage_full_year,750,raw,7,41700,Washington/Wabash,7
+coverage_full_year,750,raw,8,41090,Monroe,8
+coverage_full_year,750,raw,9,40730,Washington/Wells,9
+coverage_full_year,750,raw,10,41450,Chicago,10
+coverage_full_year,750,adjusted,1,41140,King Drive,1
+coverage_full_year,750,adjusted,2,40940,Halsted,2
+coverage_full_year,750,adjusted,3,40300,Indiana,3
+coverage_full_year,750,adjusted,4,40720,Cottage Grove,4
+coverage_full_year,750,adjusted,5,40920,Pulaski,5
+coverage_full_year,750,adjusted,6,40160,LaSalle/Van Buren,6
+coverage_full_year,750,adjusted,7,40700,Laramie,7
+coverage_full_year,750,adjusted,8,41080,47th,8
+coverage_full_year,750,adjusted,9,40130,51st,9
+coverage_full_year,750,adjusted,10,41270,43rd,10
+common_full_year,250,raw,1,41700,Washington/Wabash,1
+common_full_year,250,raw,2,40370,Washington,2
+common_full_year,250,raw,3,41090,Monroe,3
+common_full_year,250,raw,4,41660,Lake,4
+common_full_year,250,raw,5,40330,Grand,5
+common_full_year,250,raw,6,40790,Monroe,6
+common_full_year,250,raw,7,40260,State/Lake,7
+common_full_year,250,raw,8,40560,Jackson,8
+common_full_year,250,raw,9,40070,Jackson,9
+common_full_year,250,raw,10,40850,Harold Washington Library-State/Van Buren,10
+common_full_year,250,adjusted,1,41140,King Drive,1
+common_full_year,250,adjusted,2,40130,51st,2
+common_full_year,250,adjusted,3,41080,47th,3
+common_full_year,250,adjusted,4,40940,Halsted,4
+common_full_year,250,adjusted,5,40290,Ashland/63rd,5
+common_full_year,250,adjusted,6,40720,Cottage Grove,6
+common_full_year,250,adjusted,7,40150,Pulaski,7
+common_full_year,250,adjusted,8,40920,Pulaski,8
+common_full_year,250,adjusted,9,41270,43rd,9
+common_full_year,250,adjusted,10,41090,Monroe,10
+common_full_year,500,raw,1,40370,Washington,1
+common_full_year,500,raw,2,40260,State/Lake,2
+common_full_year,500,raw,3,40790,Monroe,3
+common_full_year,500,raw,4,41660,Lake,4
+common_full_year,500,raw,5,41090,Monroe,5
+common_full_year,500,raw,6,41700,Washington/Wabash,6
+common_full_year,500,raw,7,40380,Clark/Lake,7
+common_full_year,500,raw,8,40330,Grand,8
+common_full_year,500,raw,9,40680,Adams/Wabash,9
+common_full_year,500,raw,10,40070,Jackson,10
+common_full_year,500,adjusted,1,41140,King Drive,1
+common_full_year,500,adjusted,2,40940,Halsted,2
+common_full_year,500,adjusted,3,41080,47th,3
+common_full_year,500,adjusted,4,41270,43rd,4
+common_full_year,500,adjusted,5,40300,Indiana,5
+common_full_year,500,adjusted,6,40130,51st,6
+common_full_year,500,adjusted,7,40920,Pulaski,7
+common_full_year,500,adjusted,8,40720,Cottage Grove,8
+common_full_year,500,adjusted,9,40160,LaSalle/Van Buren,9
+common_full_year,500,adjusted,10,41070,Kedzie,10
+common_full_year,750,raw,1,40260,State/Lake,1
+common_full_year,750,raw,2,41660,Lake,2
+common_full_year,750,raw,3,40380,Clark/Lake,3
+common_full_year,750,raw,4,40370,Washington,4
+common_full_year,750,raw,5,40330,Grand,5
+common_full_year,750,raw,6,40790,Monroe,6
+common_full_year,750,raw,7,41700,Washington/Wabash,7
+common_full_year,750,raw,8,41090,Monroe,8
+common_full_year,750,raw,9,40730,Washington/Wells,9
+common_full_year,750,raw,10,41450,Chicago,10
+common_full_year,750,adjusted,1,41140,King Drive,1
+common_full_year,750,adjusted,2,40940,Halsted,2
+common_full_year,750,adjusted,3,40300,Indiana,3
+common_full_year,750,adjusted,4,40720,Cottage Grove,4
+common_full_year,750,adjusted,5,40920,Pulaski,5
+common_full_year,750,adjusted,6,40160,LaSalle/Van Buren,6
+common_full_year,750,adjusted,7,40700,Laramie,7
+common_full_year,750,adjusted,8,41080,47th,8
+common_full_year,750,adjusted,9,40130,51st,9
+common_full_year,750,adjusted,10,41270,43rd,10
+original_full_year,250,raw,1,41700,Washington/Wabash,1
+original_full_year,250,raw,2,40370,Washington,2
+original_full_year,250,raw,3,41090,Monroe,3
+original_full_year,250,raw,4,41660,Lake,4
+original_full_year,250,raw,5,40330,Grand,5
+original_full_year,250,raw,6,40790,Monroe,6
+original_full_year,250,raw,7,40260,State/Lake,7
+original_full_year,250,raw,8,40560,Jackson,8
+original_full_year,250,raw,9,40070,Jackson,9
+original_full_year,250,raw,10,40850,Harold Washington Library-State/Van Buren,10
+original_full_year,250,adjusted,1,41140,King Drive,1
+original_full_year,250,adjusted,2,40130,51st,2
+original_full_year,250,adjusted,3,41080,47th,3
+original_full_year,250,adjusted,4,40940,Halsted,4
+original_full_year,250,adjusted,5,40290,Ashland/63rd,5
+original_full_year,250,adjusted,6,40720,Cottage Grove,6
+original_full_year,250,adjusted,7,40970,Cicero,7
+original_full_year,250,adjusted,8,40150,Pulaski,8
+original_full_year,250,adjusted,9,40920,Pulaski,9
+original_full_year,250,adjusted,10,41270,43rd,10
+original_full_year,500,raw,1,40370,Washington,1
+original_full_year,500,raw,2,40260,State/Lake,2
+original_full_year,500,raw,3,40790,Monroe,3
+original_full_year,500,raw,4,41660,Lake,4
+original_full_year,500,raw,5,41090,Monroe,5
+original_full_year,500,raw,6,41700,Washington/Wabash,6
+original_full_year,500,raw,7,40380,Clark/Lake,7
+original_full_year,500,raw,8,40330,Grand,8
+original_full_year,500,raw,9,40680,Adams/Wabash,9
+original_full_year,500,raw,10,40070,Jackson,10
+original_full_year,500,adjusted,1,41140,King Drive,1
+original_full_year,500,adjusted,2,40940,Halsted,2
+original_full_year,500,adjusted,3,41080,47th,3
+original_full_year,500,adjusted,4,41270,43rd,4
+original_full_year,500,adjusted,5,40300,Indiana,5
+original_full_year,500,adjusted,6,40130,51st,6
+original_full_year,500,adjusted,7,40920,Pulaski,7
+original_full_year,500,adjusted,8,40720,Cottage Grove,8
+original_full_year,500,adjusted,9,40600,Kostner,9
+original_full_year,500,adjusted,10,40160,LaSalle/Van Buren,10
+original_full_year,750,raw,1,40260,State/Lake,1
+original_full_year,750,raw,2,41660,Lake,2
+original_full_year,750,raw,3,40380,Clark/Lake,3
+original_full_year,750,raw,4,40370,Washington,4
+original_full_year,750,raw,5,40330,Grand,5
+original_full_year,750,raw,6,40790,Monroe,6
+original_full_year,750,raw,7,41700,Washington/Wabash,7
+original_full_year,750,raw,8,41090,Monroe,8
+original_full_year,750,raw,9,40730,Washington/Wells,9
+original_full_year,750,raw,10,41450,Chicago,10
+original_full_year,750,adjusted,1,41140,King Drive,1
+original_full_year,750,adjusted,2,40940,Halsted,2
+original_full_year,750,adjusted,3,40300,Indiana,3
+original_full_year,750,adjusted,4,40720,Cottage Grove,4
+original_full_year,750,adjusted,5,40920,Pulaski,5
+original_full_year,750,adjusted,6,40160,LaSalle/Van Buren,6
+original_full_year,750,adjusted,7,40600,Kostner,7
+original_full_year,750,adjusted,8,40700,Laramie,8
+original_full_year,750,adjusted,9,41080,47th,9
+original_full_year,750,adjusted,10,40130,51st,10

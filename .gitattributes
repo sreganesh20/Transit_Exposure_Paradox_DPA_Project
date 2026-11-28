@@ -1,2 +1,5 @@
 /10b_spatial_overlap_analysis.R -text
 /outputs/10b_spatial_overlap_full/** -text
+
+/10c_coverage_aware_rankings.R -text
+/outputs/10c_coverage_aware_rankings/** -text
