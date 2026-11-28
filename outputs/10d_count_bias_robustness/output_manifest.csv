@@ -1,0 +1,13 @@
+file,bytes,md5
+bias_CTA_transfer.png,14325,c49337bc7cc5c6d2bebdba8fa2cf8a9c
+bias_UCI_spatial_holdout.png,12264,35c6f811bd68be1b9ea512af38c2a8ca
+calibration_bins.csv,23885,ea3c672d02425eef319757332f718ad5
+correction_comparison.csv,2600,6a260981e11c67019f263404d0af1920
+count_band_metrics.csv,26266,6e00da83c4ad5537eec24f96052db006
+fold_smearing_factors.csv,972,f26b9cedd8aea44ffc610dc9fccf86ac
+input_manifest.csv,462,955b49205ce832fa24b2a2528257de6e
+interpretation.txt,462,823492b5fcd2c6a32429437cd3fa185d
+overall_bias.csv,5004,52930008fea3bdff19a762e25252a811
+run_metadata.csv,116,157128f59202806dfe1fd47a65cdd5df
+session_info.txt,1042,1215f0fa0346101bc99a6a69b548b7c1
+smearing_factors.csv,332,e331f05cbd04f5aad9104cdf131e3f02
