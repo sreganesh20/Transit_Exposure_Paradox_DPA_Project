@@ -14,7 +14,10 @@ main_9c <- function() {
   hash <- function(path) { h <- unname(tools::md5sum(path)); stopifnot(!anyNA(h)); h }
   same <- function(a, b) stopifnot(isTRUE(all.equal(a,b,tolerance=1e-9,check.attributes=FALSE)))
   manifest <- read9('export_manifest'); meta <- read9('run_metadata')
-  stopifnot(nrow(meta)==1L, hash(input)==meta$input_md5, meta$seed==SEED, meta$n_folds==N_FOLDS,
+  source('checksum_helpers.R', local = TRUE)
+  stopifnot(nrow(meta)==1L)
+  validate_text_md5(input, meta$input_md5)
+  stopifnot(nrow(meta)==1L, meta$seed==SEED, meta$n_folds==N_FOLDS,
             !anyDuplicated(manifest$file), all(file.exists(file.path(src,manifest$file))))
   needed <- c('selected_hyperparameters','spatial_folds','final_predictions','final_metrics','final_fit_summary',
               'gam_baseline_tuning','gam_augmented_tuning','rf_baseline_tuning','rf_augmented_tuning','run_metadata')

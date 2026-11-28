@@ -1,8 +1,8 @@
 # Step 9B: prediction-only statistical evaluation. Run from repository root.
 suppressPackageStartupMessages(library(data.table))
-input <- Sys.getenv('ML_INPUT_FILE','data/processed/07a_coverage_aware_workloads_2024.csv')
-src <- Sys.getenv('EVAL_9A_DIR','outputs/09a_ml_framework_validation')
-out <- Sys.getenv('EVAL_9B_DIR','outputs/09b_statistical_evaluation_validation')
+input <- Sys.getenv('ML_INPUT_FILE','data/processed/08_full_workload_2024.csv')
+src <- Sys.getenv('EVAL_9A_DIR','outputs/09a_ml_framework_full')
+out <- Sys.getenv('EVAL_9B_DIR','outputs/09b_statistical_evaluation_rerun')
 B <- as.integer(Sys.getenv('EVAL_BOOT_REPS','5000'))
 stopifnot(!is.na(B), B >= 100L, file.exists(input), dir.exists(src))
 stopifnot(normalizePath(src) != normalizePath(out,mustWork=FALSE))
@@ -12,7 +12,10 @@ manifest <- read9('export_manifest')
 for(i in seq_len(nrow(manifest))) {
  x <- fread(file.path(src,manifest$file[i])); stopifnot(nrow(x)==manifest$rows[i],ncol(x)==manifest$columns[i])
 }
-meta <- read9('run_metadata'); stopifnot(nrow(meta)==1L,unname(tools::md5sum(input))==meta$input_md5)
+source("checksum_helpers.R")
+meta <- read9("run_metadata")
+stopifnot(nrow(meta) == 1L)
+validate_text_md5(input, meta$input_md5)
 d <- fread(input); p <- read9('final_predictions'); models <- c('LM-B','LM-A','GAM-B','GAM-A','RF-B','RF-A')
 stopifnot(!anyDuplicated(d$query_id), !anyDuplicated(p[,.(query_id,model)]),setequal(p$model,models))
 e <- d[split %in% c('UCI_spatial_holdout','CTA_transfer')]
