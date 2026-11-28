@@ -1,0 +1,3 @@
+workload,n_geometries,max_area_difference_km2,max_longitude_difference,max_latitude_difference
+UCI,200000,3.85114162781974e-12,5.6843418860808e-14,4.9737991503207e-14
+CTA,426,0,1.4210854715202e-14,1.4210854715202e-14
