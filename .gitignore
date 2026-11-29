@@ -21,3 +21,11 @@ __pycache__/
 *.pyc
 
 # Keep processed datasets, scripts, and outputs
+
+# Temporary R and validation artifacts
+/.RDataTmp
+/outputs/09c_learning_curves_full/checkpoints/
+/outputs/09c_validation/
+/outputs/09b_independent_verification/
+/outputs/09a_ml_framework_rerun/
+/outputs/09b_statistical_evaluation_rerun/
