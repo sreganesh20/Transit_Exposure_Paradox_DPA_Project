@@ -1,6 +1,5 @@
 # checksum_helpers.R
 # Cross-platform validation of archived text-file checksums.
-# Accept only exact byte matches or LF/CRLF equivalents.
 
 validate_text_md5 <- function(path, expected_md5) {
 
