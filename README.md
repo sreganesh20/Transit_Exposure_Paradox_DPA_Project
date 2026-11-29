@@ -3,6 +3,7 @@
 ### Evaluating Mobility-Aware Spatial Query Reliability in Chicago
 
 CSP 571 — Data Preparation and Analysis · Graduate course research project
+
 *Team*:Sre Ganesh Subramaniam Ramanathan(A20644895); Ananya Tippisetti(A20707957)
 ## Overview
 
