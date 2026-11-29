@@ -1,9 +1,5 @@
 # CSP 571 – The Transit Exposure Paradox
 # Step 5B: Check transfer evaluation for zero-count/coverage artifacts.
-# Uses existing Step 2 and Step 5 files. No new downloads or packages.
-# NOTE: Filtering zero-count queries is a DIAGNOSTIC sensitivity analysis,
-# not a valid final city-boundary filter. Do not treat zero counts as errors
-# without confirming each query's geographic coverage.
 
 pred_path <- file.path("data", "processed", "05_model_predictions_2024.csv")
 station_path <- file.path("data", "processed", "cta_station_ridership_2024.csv")
