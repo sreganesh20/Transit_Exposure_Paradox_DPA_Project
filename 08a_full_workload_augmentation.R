@@ -1,9 +1,4 @@
 # CSP 571 | Full rectangular workload augmentation (Step 8A)
-# Run from repository root. Default: benchmark only. No raw downloads.
-# Full run: Sys.setenv(DPA08_MODE='full'); source('08a_full_workload_augmentation.R')
-# Optional: DPA08_BATCH_SIZE=1000 (default), DPA08_BENCH_N=1000.
-# Uses same projected polygon definition as Steps 4B and 7A.
-# Checkpoints are written under data/raw (ignored by Git).
 
 run08 <- function() {
   if (!requireNamespace('sf', quietly=TRUE)) stop('Install sf: install.packages("sf")')
