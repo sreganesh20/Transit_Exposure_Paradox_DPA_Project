@@ -1,8 +1,11 @@
 ﻿# Scientific methodology
 
 **Project:** The Transit Exposure Paradox — Evaluating Mobility-Aware Spatial Query Reliability in Chicago  
+
 **Course:** CSP 571 — Data Preparation and Analysis  
+
 **Team:** Sre Ganesh Subramaniam Ramanathan(A20644895); Ananya Tippisetti(A20707957)
+
 **Evidence snapshot:** main at `9bc1eaf19182a1668394abe719e6fda3f29f3143` (post-PR #12, November 28, 2026).
 
 This document describes the implemented study and the subsequent validation analyses. The primary results are the original archived full-scale Step 9A–9C outputs; Steps 10B–10D are supplementary diagnostics, not replacement models. Data acquisition and attribution are documented in [data_provenance.md](data_provenance.md). Numerical values below are drawn from the committed result tables at the evidence snapshot. Source inspection and archived execution evidence are distinguished from independent re-execution; this documentation does not certify a fresh run of the entire pipeline.
