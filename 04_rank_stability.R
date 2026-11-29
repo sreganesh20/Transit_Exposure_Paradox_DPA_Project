@@ -1,8 +1,5 @@
 # CSP 571 - The Transit Exposure Paradox
 # STEP 4A: Rank reversals and sensitivity to spatial query radius
-# Input: data/processed/station_crime_ridership_2024.csv (from Step 3)
-# Base R only; no new downloads, external packages, or spatial joins.
-
 input_path <- file.path('data', 'processed', 'station_crime_ridership_2024.csv')
 output_dir <- 'outputs'
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
