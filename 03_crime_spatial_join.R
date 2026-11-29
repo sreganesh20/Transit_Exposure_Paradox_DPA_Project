@@ -1,7 +1,5 @@
 # CSP 571 — The Transit Exposure Paradox
 # STEP 3: 2024 Chicago Crime -> CTA station-centered spatial queries
-#
-# --- 0. Libraries and paths --------------------------------------------
 if (!requireNamespace('sf', quietly = TRUE)) {
   stop("Missing R package 'sf'. Run install.packages('sf') once in RStudio, then rerun.")
 }
