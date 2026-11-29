@@ -1,8 +1,4 @@
 # Step 9C - fixed-hyperparameter, nested training-size sensitivity.
-# Run from repository root. Source 9A helpers only (no tuning or 9A rerun).
-# Configuration: ML_INPUT_FILE, LC_9A_DIR, LC_OUTPUT_DIR, LC_SIZES,
-# LC_REPS, LC_REUSE_FULL, GAM_ENGINE, GAM_NUM_THREADS, RF_NUM_THREADS.
-# Checkpoints are deliberately separate for smoke and full-scale runs.
 main_9c <- function() {
   stopifnot(file.exists('09a_model_helpers.R'), file.exists('09c_learning_curves.R'))
   source('09a_model_helpers.R', local = TRUE)
