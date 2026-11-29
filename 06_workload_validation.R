@@ -1,6 +1,5 @@
 # 06_workload_validation.R
 # Task B: Workload Validation (UCI vs. CTA)
-# Required packages: tidyverse, gridExtra
 
 suppressPackageStartupMessages({
   library(tidyverse)
