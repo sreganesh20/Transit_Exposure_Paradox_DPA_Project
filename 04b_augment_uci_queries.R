@@ -1,22 +1,5 @@
 # CSP 571 - The Transit Exposure Paradox
 # STEP 4B: Augment original UCI rectangular spatial queries with 2024
-# Chicago crime and CTA station ridership; construct comparable CTA-centered
-# RECTANGULAR queries for workload-distribution analysis.
-#
-# Run from your project root AFTER scripts 01, 02, and 03.
-# Requirements: install.packages("sf") (if not installed already).
-# No APIs or downloads required.
-#
-# IMPORTANT:
-# - UCI's Range-Queries-Aggregates.csv uses x +/- x_range and y +/- y_range.
-# - The X/Y values are consistent with Chicago's Illinois East State Plane
-#   coordinates (NAD83, US survey feet; EPSG:3435). We sanity-check this.
-# - UCI's two radius-query files use MUCH SMALLER undocumented coordinate
-#   values. DO NOT overlay them on Chicago without an independently validated
-#   transformation. This script intentionally uses UCI's RECTANGULAR file.
-# - Old UCI aggregate counts and 2024 counts are different historical
-#   snapshots. They are preserved as separate fields, NOT compared as errors.
-
 if (!requireNamespace("sf", quietly = TRUE)) {
   stop('Package "sf" is required. Run install.packages("sf") once.')
 }
