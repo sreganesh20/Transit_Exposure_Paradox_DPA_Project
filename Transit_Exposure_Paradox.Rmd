@@ -1,0 +1,328 @@
+---
+title: "The Transit Exposure Paradox"
+subtitle: "Evaluating Mobility-Aware Spatial Query Reliability in Chicago | CSP 571"
+author: |
+  Sre Ganesh Subramaniam Ramanathan (A20644895)  
+  Ananya Tippisetti (A20707957)
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    theme: cosmo
+    code_folding: hide
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+# Run from the repository root. Read-only analysis of committed artifacts.
+stopifnot(file.exists("09a_model_helpers.R"),
+          file.exists("data/processed/08_full_workload_2024.csv"))
+if (!requireNamespace("data.table", quietly = TRUE))
+  stop("Install data.table before rendering.")
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = TRUE,
+                     error = FALSE, fig.align = "center", dpi = 144,
+                     fig.width = 8, fig.height = 4.5, out.width = "95%")
+options(scipen = 6)
+read_table <- function(path) {
+  if (!file.exists(path)) stop("Missing required file: ", path)
+  data.table::fread(path, data.table = FALSE)
+}
+show_table <- function(x, caption = NULL, digits = 4) {
+  knitr::kable(x, caption = caption, digits = digits, row.names = FALSE)
+}
+close_enough <- function(x, y, tolerance = 1e-9) {
+  stopifnot(isTRUE(all.equal(x, y, tolerance = tolerance, check.attributes = FALSE)))
+}
+paths <- c(a = "outputs/09a_ml_framework_full", b = "outputs/09b_statistical_evaluation_full",
+           c = "outputs/09c_learning_curves_full", overlap = "outputs/10b_spatial_overlap_full",
+           rank = "outputs/10c_coverage_aware_rankings", bias = "outputs/10d_count_bias_robustness")
+result <- function(stage, filename) read_table(file.path(paths[[stage]], filename))
+models <- c("LM-B", "LM-A", "GAM-B", "GAM-A", "RF-B", "RF-A")
+families <- c("LM", "GAM", "RF")
+workloads <- c("UCI_spatial_holdout", "CTA_transfer")
+pretty_workload <- c(UCI_spatial_holdout = "UCI center-block holdout", CTA_transfer = "CTA transfer")
+metrics <- result("a", "final_metrics.csv")
+training_meta <- result("a", "run_metadata.csv")
+stopifnot(nrow(training_meta) == 1L, nrow(metrics) == 12L,
+          setequal(metrics$model, models), setequal(metrics$workload, workloads),
+          !anyDuplicated(metrics[c("workload", "model")]))
+```
+
+This notebook is the executable analytical companion to the project. It reads the final committed data and experimental archives, verifies primary metrics from query-level predictions, and generates the main result tables and selected visualizations. It does not fit models, change the data, overwrite archives, or rerun spatial aggregation. Full upstream regeneration is documented in [docs/reproducibility.md](docs/reproducibility.md).
+
+## Research objective and evolution
+
+The project began by investigating how transit activity changes the interpretation of nearby reported crime counts. A raw count near a busy station does not account for the volume of station entries. The investigation expanded into a prediction problem: can mobility information improve spatial query estimates, and does its usefulness depend on where and how the query is defined?
+
+The original UCI dataset provides synthetic spatial query workloads, not contemporary mobility observations. We augmented the rectangular queries with 2024 Chicago crime and CTA data, created a separate transit-centered workload, and investigated the effects of geographic coverage, training size and spatial dependence. The project-specific term *Transit Exposure Paradox* describes the contrasting predictive utility of mobility features across those workloads, alongside the substantial changes in descriptive station rankings. It does not describe an established causal law or measure passenger safety.
+
+## Data preparation and integration
+
+The main engineering work connects sources with different observation units, coordinate systems and time coverage.
+
+| Source | Observation unit | Preparation and purpose |
+|:---|:---|:---|
+| UCI Query Analytics Workloads | Spatial query definitions | Inspect all three workloads; reconstruct 200,000 rectangular queries using inferred source CRS; retain original aggregates for provenance only. |
+| Chicago crime records | Reported incident record | Filter to 2024, validate coordinates, deduplicate incident IDs and aggregate records within query geometries. |
+| CTA daily ridership | Station-day | Validate entry counts, aggregate annual totals and retain reporting-day counts. |
+| CTA station geography | Stop/platform | Consolidate parent-station coordinates; join by station ID rather than station name. |
+| Chicago municipal boundary | Polygon geometry | Validate and union city geography; estimate coverage of each spatial query. |
+
+The original UCI rectangular coordinates are interpreted as EPSG:3435 (Illinois East State Plane, US survey feet), an inference supported by the observed coordinate range and geographic plausibility. Complete polygons are transformed to EPSG:26916 (metres). The radius-workload coordinate definitions are insufficiently established for comparable Chicago overlays, so they are not used in the main ML workload. CTA-centered squares use half-widths of 250, 500 and 750 metres; the separate station ranking analysis uses circles with those radii.
+
+```{r source-counts}
+crime <- read_table("data/processed/chicago_crimes_2024_clean.csv")
+station <- read_table("data/processed/cta_station_ridership_2024.csv")
+daily <- read_table("data/processed/cta_daily_ridership_2024.csv")
+workload <- read_table("data/processed/08_full_workload_2024.csv")
+stopifnot(nrow(workload) == 200426L, ncol(workload) == 36L,
+          !anyDuplicated(workload$query_id), !anyNA(workload$query_id),
+          nrow(crime) == 256583L, nrow(station) == 144L, nrow(daily) == 52522L)
+show_table(data.frame(
+  Item = c("Cleaned geocoded crime records", "CTA daily station-entry records",
+           "CTA parent stations", "Stations with positive annual entries and valid coordinates",
+           "Annual station entries", "Integrated spatial workload rows", "Integrated workload columns"),
+  Count = c(nrow(crime), nrow(daily), nrow(station),
+            sum(is.finite(station$latitude) & is.finite(station$longitude) &
+                  is.finite(station$total_entries_2024) & station$total_entries_2024 > 0),
+            sum(station$total_entries_2024), nrow(workload), ncol(workload))
+), "Committed processed data inventory", digits = 0)
+```
+
+### Geographic coverage and workload construction
+
+We use the intersection of each polygon with the committed municipal boundary to identify near-complete coverage (at least 99.99% of polygon area within Chicago). Zero counts are not automatically discarded. Coverage is a geographic observation-jurisdiction proxy, not proof that every crime is reported. The boundary snapshot is dated 2026 while crime and ridership observations are from 2024; historical equivalence is not established.
+
+```{r coverage}
+stopifnot(!anyNA(workload$eligible_full_coverage),
+          setequal(unique(workload$split), c("UCI_train", workloads)))
+eligible <- as.logical(workload$eligible_full_coverage)
+stopifnot(!anyNA(eligible))
+partitions <- c("UCI_train", workloads)
+coverage <- do.call(rbind, lapply(partitions, function(s) {
+  i <- workload$split == s
+  data.frame(Partition = s, Total = sum(i), Eligible = sum(i & eligible),
+             Excluded = sum(i & !eligible))
+}))
+stopifnot(identical(as.integer(coverage$Eligible), c(136637L, 35054L, 340L)),
+          training_meta$training_queries == coverage$Eligible[1])
+show_table(coverage, "Coverage eligibility by partition", digits = 0)
+```
+
+```{r coverage-figure, echo=FALSE, fig.cap="Exploratory geographic coverage visualization from Step 6."}
+knitr::include_graphics("figs/geographic_coverage_validation.png")
+```
+
+The full-scale augmentation reuses the pilot's query definitions and split assignments, extending the sample to all 200,000 original rectangles. Batched spatial joins avoid a dense query-by-incident matrix. Pilot consistency checks and processing evidence are retained in `outputs/08a_pilot_validation.csv` and `outputs/08_processing_summary.txt`. Seven additional geometric and mobility fields were engineered; they are not used in the primary five-predictor comparison.
+
+## Ranking sensitivity to mobility normalization
+
+The descriptive activity-adjusted measure is `100000 * nearby_recorded_crimes / annual_central_station_entries`. It uses station entries as an activity proxy, not individual exposure. Ranking analysis compares raw and adjusted scores at each radius, then repeats the comparison among fully covered circles and among stations with complete reporting years. Ranks are recomputed within each eligible sample.
+
+```{r rankings}
+rankings <- result("rank", "within_radius_metrics.csv")
+r <- rankings[rankings$population %in% c("original", "coverage_aware", "coverage_full_year"),
+              c("population", "query_radius_m", "stations", "spearman_raw_vs_adjusted",
+                "median_absolute_rank_shift", "stations_shifted_20_or_more_places")]
+names(r) <- c("Sample", "Radius (m)", "Stations", "Spearman", "Median shift", "Shift >= 20")
+show_table(r, "Ranking differences before and after coverage and reporting-year restrictions")
+```
+
+```{r rank-figure, echo=FALSE, fig.cap="Raw versus activity-adjusted station rankings, 500 m coverage-aware analysis."}
+knitr::include_graphics(file.path(paths[["rank"]], "rank_comparison_500m.png"))
+```
+
+```{r rank-narrative-values, include=FALSE}
+r500 <- rankings[rankings$population == "coverage_aware" & rankings$query_radius_m == 500, ]
+stopifnot(nrow(r500) == 1L)
+```
+
+At 500 metres, `r r500$stations` fully covered station circles remain. Of these, `r r500$stations_shifted_20_or_more_places` shift by at least 20 rank positions; the raw-versus-adjusted Spearman correlation is `r sprintf("%.4f", r500$spearman_raw_vs_adjusted)`. The contrast persists after controlling for coverage. Overall rank correlation and top-ranked membership are different aspects of stability; activity normalization does not necessarily reduce both across radii. See `outputs/10c_coverage_aware_rankings/cross_radius_metrics.csv` for common-station cross-radius comparisons.
+
+## Predictive framework
+
+The outcome is `log1p(crimes_2024)`. The baseline includes log query area and centered latitude and longitude. The augmented model adds `log1p(stations_inside_query)` and `log1p(total_cta_entries_at_stations_inside_query_2024)`. Historical UCI aggregates, contemporary crime subtype counts and crime density are excluded from the predictors. No model is fitted on CTA evaluation queries.
+
+Linear regression (LM), generalized additive models (GAM) and random forest (RF) are fitted separately for each predictor set. Five-fold cross-validation groups UCI training queries by geographic center block and selects hyperparameters by log MAE. The selected configurations are shown below. A GAM uses additive smooths and a large-data `bam` engine; RF uses 300 trees. Separately tuned configurations compare predictive pipelines, not isolated causal effects of a covariate.
+
+```{r configurations}
+folds <- result("a", "spatial_folds.csv")
+stopifnot(nrow(folds) == 29L, length(unique(folds$fold_id)) == 5L,
+          sum(folds$n_queries) == training_meta$training_queries)
+show_table(aggregate(n_queries ~ fold_id, folds, sum), "Training-query counts by validation fold")
+show_table(result("a", "selected_hyperparameters.csv"), "Selected full-scale hyperparameters")
+```
+
+### Verify the archived primary metrics
+
+This check independently recalculates the six error measures from the stored final predictions. It also matches targets and eligibility to the committed workload. No model training occurs. The check is distinct from the broader Step 9B prediction-only reproduction workflow, which additionally verifies the export manifest, data checksum and paired statistical analysis.
+
+```{r verify-predictions}
+pred <- result("a", "final_predictions.csv")
+stopifnot(nrow(pred) == 212904L, !anyDuplicated(pred[c("query_id", "model")]),
+          setequal(pred$model, models), setequal(pred$workload, workloads),
+          all(is.finite(pred$actual_count)), all(is.finite(pred$actual_log)),
+          all(is.finite(pred$predicted_count)), all(is.finite(pred$predicted_log)),
+          all(pred$actual_count >= 0), all(pred$predicted_count >= 0), all(pred$predicted_log >= 0))
+idx <- match(pred$query_id, workload$query_id)
+stopifnot(!anyNA(idx),
+          all(pred$workload == workload$split[idx]),
+          all(pred$coverage_status == workload$coverage_status[idx]),
+          all(as.logical(pred$eligible_full_coverage) == eligible[idx]),
+          all(pred$actual_count == workload$crimes_2024[idx]))
+# The archive contains all evaluation queries, including 90 ineligible queries.
+# Primary metrics use only coverage-eligible observations.
+close_enough(pred$actual_log, log1p(pred$actual_count))
+close_enough(pred$predicted_count, expm1(pred$predicted_log))
+pred <- pred[as.logical(pred$eligible_full_coverage), ]
+stopifnot(nrow(pred) == 6L * sum(coverage$Eligible[-1]))
+calculate <- function(y, p) {
+  e <- y - p
+  total <- sum((y - mean(y))^2)
+  c(mae = mean(abs(e)), rmse = sqrt(mean(e^2)), r2 = if (total > 0) 1 - sum(e^2)/total else NA_real_)
+}
+verified <- do.call(rbind, lapply(workloads, function(w) {
+  do.call(rbind, lapply(models, function(m) {
+    z <- pred[pred$workload == w & pred$model == m, ]
+    stopifnot(setequal(z$query_id, workload$query_id[workload$split == w & eligible]))
+    l <- calculate(z$actual_log, z$predicted_log)
+    c <- calculate(z$actual_count, z$predicted_count)
+    data.frame(workload = w, model = m, n = nrow(z),
+               log_mae = unname(l["mae"]), log_rmse = unname(l["rmse"]), log_r2 = unname(l["r2"]),
+               count_mae = unname(c["mae"]), count_rmse = unname(c["rmse"]), count_r2 = unname(c["r2"]))
+  }))
+}))
+metric_key <- function(x) paste(x$workload, x$model, sep = "|")
+a <- match(metric_key(verified), metric_key(metrics))
+stopifnot(!anyNA(a), all(verified$n == metrics$n[a]))
+for (nm in c("log_mae", "log_rmse", "log_r2", "count_mae", "count_rmse", "count_r2"))
+  close_enough(verified[[nm]], metrics[[nm]][a])
+cat("PASS: all 12 workload/model combinations; six metrics per combination agree with the archive.")
+```
+
+### Final predictive results
+
+Primary metric: log MAE, lower is better. Count MAE and count RMSE describe errors after back-transformation. Clipped log predictions are converted with `expm1`; this does not guarantee estimation of the conditional arithmetic mean count.
+
+```{r primary-comparison}
+get_mae <- function(w, m) {
+  x <- verified$log_mae[verified$workload == w & verified$model == m]
+  stopifnot(length(x) == 1L); x
+}
+gain <- do.call(rbind, lapply(workloads, function(w) {
+  do.call(rbind, lapply(families, function(f) {
+    b <- get_mae(w, paste0(f, "-B")); a <- get_mae(w, paste0(f, "-A"))
+    data.frame(Workload = w, Family = f, Baseline = b, Augmented = a,
+               Improvement_pct = 100 * (b-a)/b)
+  }))
+}))
+show_table(gain, "Paired pipeline comparison: positive percentage means lower augmented log MAE")
+```
+
+```{r gain-plot, fig.cap="Mobility augmentation has opposite aggregate effects in the two final workloads."}
+x <- sapply(workloads, function(w) gain$Improvement_pct[gain$Workload == w])
+rownames(x) <- families
+barplot(t(x), beside = TRUE, col = c("#546B83", "#1C8B79"),
+        ylim = range(c(0, x)) + c(-5, 8), ylab = "Reduction in log MAE (%)",
+        names.arg = families, border = NA, las = 1)
+abline(h = 0, col = "#606060")
+legend("topleft", legend = c("UCI holdout", "CTA transfer"), fill = c("#546B83", "#1C8B79"), bty = "n")
+```
+
+Mobility augmentation increases the query-weighted aggregate log MAE for all three UCI holdout model families, but reduces it for all three CTA families. RF has the lowest log MAE in both workloads (baseline on UCI, augmented on CTA). This is a contrast on fixed evaluation datasets, not a guarantee of future or external generalization.
+
+### Exploratory uncertainty
+
+```{r uncertainty}
+ci <- result("b", "cluster_intervals.csv")
+show_table(ci[, c("workload", "family", "scheme", "n_clusters", "query_weighted", "query_lower", "query_upper",
+                  "block_weighted", "equal_lower", "equal_upper")],
+           "Archived 95% cluster percentile intervals for absolute log MAE gain", digits = 4)
+```
+
+The 5,000 bootstrap replicates resample geographic blocks or, alternatively for CTA, station clusters. These are exploratory intervals conditional on fitted models. The UCI holdout has only six center blocks; query counts cannot be treated as independent geographic sample sizes. Query-weighted and equal-cluster-weighted estimates answer different questions: UCI GAM changes direction under equal-block weighting. The ordinary KS/Wilcoxon tests from earlier development do not resolve spatial dependence and are not confirmatory evidence.
+
+## Training-size sensitivity
+
+The learning curves use six smaller nested training sizes with three repetitions and one reused full-size reference. All model configurations share the samples, each training block is represented, and full-training-selected hyperparameters are fixed. Repetition standard deviations are descriptive, not confidence intervals. The full-size endpoint is a single archived fit from another recorded execution environment.
+
+```{r learning-curves, fig.height=5.2, fig.cap="Fixed-hyperparameter learning curves. Diamonds denote the single reused full-size reference."}
+lc <- result("c", "learning_curve_summary.csv")
+stopifnot(nrow(lc) == 126L, setequal(lc$model, models))
+cols <- rep(c("#526D82", "#CE7B35", "#168570"), each = 2)
+styles <- rep(c(2, 1), 3)
+op <- par(mfrow = c(1,2), mar = c(4.2,4.1,2.4,0.8), cex = .88)
+for (w in workloads) {
+  z <- lc[lc$workload == w, ]
+  plot(range(z$training_size), range(z$log_mae_mean), log = "x", type = "n",
+       xlab = "Training queries (log scale)", ylab = "Mean log MAE", main = pretty_workload[[w]], las = 1)
+  for (j in seq_along(models)) {
+    t <- z[z$model == models[j], ]; t <- t[order(t$training_size), ]
+    lines(t$training_size, t$log_mae_mean, col = cols[j], lty = styles[j], lwd = 2)
+    points(t$training_size, t$log_mae_mean, col = cols[j], pch = ifelse(t$n_repetitions == 1, 18, 16))
+  }
+  legend(if (w == "CTA_transfer") "topleft" else "topright", legend = models,
+         col = cols, lty = styles, lwd = 2, bty = "n", cex = .7)
+}
+par(op)
+```
+
+RF improves with source training volume on UCI; CTA RF retains a positive mobility advantage at each tested training size. CTA GAM transfer error worsens at larger sizes despite more training data. Do not use these fixed evaluation curves to select a preferred training size or claim independently retuned optimal performance. The archived repetition-level summaries and standard deviations are available in `outputs/09c_learning_curves_full/`.
+
+## Spatial overlap and the limits of geographic validation
+
+A center-based split prevents the same block ID from appearing in both training and holdout, but does not prevent polygon overlap. Step 10B reconstructed query polygons and measured intersection with the union of eligible training footprints (no double-counting of overlapping training areas). It separately examined shared incident memberships. A crime record can be counted in multiple queries; these memberships are not distinct incident totals.
+
+```{r footprint-overlap}
+ov <- result("overlap", "overlap_summary.csv")
+show_table(ov, "Area overlap of evaluation footprints with the training union")
+show_table(result("overlap", "incident_summary.csv"), "Archived incident-sharing summary")
+show_table(result("overlap", "cv_overall_summary.csv"), "Spatial cross-validation overlap summary")
+```
+
+```{r nonoverlap}
+no <- result("overlap", "overlap_improvement.csv")
+no <- no[no$workload == "CTA_transfer" & no$overlap_category == "No overlap",
+         c("model_family", "n", "baseline_log_mae", "augmented_log_mae", "log_improvement_pct")]
+stopifnot(nrow(no) == 3L, all(no$n == 36L))
+show_table(no, "CTA sensitivity subset with no positive-area training overlap")
+```
+
+The ordinary UCI holdout is almost completely covered by training footprints. Its results are estimates for unseen query definitions over largely observed geography, not independent-neighborhood validation. A small CTA subset (36 queries across 18 stations) has no positive-area overlap. RF augmentation improves log MAE there by `r sprintf("%.2f%%", no$log_improvement_pct[no$model_family == "RF"])`. This supports a more limited within-city predictive claim; the subset is small, repeated across stations, and not an external or future-year test. Overlap strata are descriptive, not controlled causal comparisons.
+
+## Count prediction bias and calibration
+
+```{r count-bias}
+bias <- result("bias", "overall_bias.csv")
+original <- bias[bias$method == "predicted_count" & bias$workload == "CTA_transfer", ]
+original <- original[match(models, original$model), ]
+show_table(original[, c("model", "n", "mean_actual", "mean_prediction", "bias", "relative_bias_pct", "mae")],
+           "CTA count bias (signed error = prediction minus observed count)", digits = 2)
+```
+
+All six primary models underpredict CTA recorded counts on average. Even RF-A, the best CTA model by log MAE, has aggregate relative bias of `r sprintf("%.2f%%", original$relative_bias_pct[original$model == "RF-A"])`. Log-scale accuracy and count-scale calibration are different properties. A secondary Step 10D sensitivity applies smearing factors estimated from training out-of-fold residuals; its modest CTA improvements and generally worse UCI count MAE do not justify replacing the original predictions. See `outputs/10d_count_bias_robustness/correction_comparison.csv`. No evaluation outcomes were used to estimate the smearing factors.
+
+## Scientific conclusions and limitations
+
+The project demonstrates that integrating contemporary mobility data into a historical spatial workload changes station ranking interpretation and provides workload-dependent predictive utility. Its principal contribution is the data preparation, geometry reconstruction, coverage-aware workload construction, evaluation design and subsequent validation, rather than a novel machine-learning algorithm.
+
+- The UCI source CRS is inferred; original raw snapshots and download dates are not fully documented. The boundary and station geography may not exactly represent 2024.
+- Recorded crime locations are approximate and the target does not measure all criminal activity. Station entries do not measure unique individuals, local pedestrian exposure or passenger victimization risk.
+- Spatial overlap and shared incident memberships are extensive. Both workloads concern Chicago and 2024; the CTA subset without positive-area overlap is not an external validation study.
+- Center-block CV results are used for tuning, not independent nested-CV performance estimates. Some pilot holdout observations were inspected during development. The previously unused holdout subset is not independent replication.
+- Bootstrap intervals and learning-curve variability are exploratory. Count retransformation and systematic underprediction constrain absolute count interpretation.
+
+## Reproduction and references
+
+The notebook is based on the committed experimental evidence merged through PR #12 and documentation through PR #13. The default render uses only committed artifacts; it does not regenerate the entire upstream pipeline. For raw-input acquisition, optional retraining, environment details and checksum handling, consult [the reproduction guide](docs/reproducibility.md), [data provenance](docs/data_provenance.md), [scientific methodology](docs/scientific_methodology.md) and [technical validation records](docs/validation/).
+
+- Anagnostopoulos, C. (2018). *Query Analytics Workloads Dataset*. UCI Machine Learning Repository. <https://doi.org/10.24432/C50W4C>. CC BY 4.0; rectangular query definitions adapted with contemporary outcomes and features.
+- City of Chicago / Chicago Police Department. *Crimes — 2001 to Present*. <https://data.cityofchicago.org/d/ijzp-q8t2> (2024 observations).
+- Chicago Transit Authority. *Rail station entries, daily totals*. <https://data.cityofchicago.org/d/5neh-572f> (2024 observations).
+- Chicago Transit Authority. *List of 'L' Stops*. <https://data.cityofchicago.org/d/8pix-ypme>.
+- City of Chicago. *Boundaries — City*. <https://data.cityofchicago.org/d/qqq8-j68g>.
+
+```{r session}
+sessionInfo()
+```
