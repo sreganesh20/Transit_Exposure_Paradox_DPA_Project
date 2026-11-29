@@ -1,16 +1,6 @@
 # CSP 571 - The Transit Exposure Paradox
 # STEP 5: Does a model trained on original UCI spatial queries generalize
-# to new CTA-centered rectangular query workloads?
-#
-# Runs from the project root. Input created by 04b_augment_uci_queries.R.
-# Uses base R only (no additional packages, downloads, or paid APIs).
-#
-# IMPORTANT DESIGN:
-#   Outcome: re-computed 2024 crime count for EACH query (same data snapshot).
-#   NOT outcome: UCI's original historical 'count'.
-#   Training data: UCI rectangles ONLY, with geographically held-out UCI tests.
-#   Transfer test: CTA-centered squares, which are NEVER used in training.
-#   Prediction models estimate query counts, NOT future crime or passenger risk.
+
 
 input <- file.path('data', 'processed', '04b_spatial_query_workloads_2024.csv')
 output_dir <- 'outputs'
