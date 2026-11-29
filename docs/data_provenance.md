@@ -1,6 +1,7 @@
 ﻿# Data provenance and preparation
 
 **Project:** The Transit Exposure Paradox — Evaluating Mobility-Aware Spatial Query Reliability in Chicago (CSP 571)
+
 **Team:** Sre Ganesh Subramaniam Ramanathan(A20644895); Ananya Tippisetti(A20707957)
 
 ## 1. Source register
