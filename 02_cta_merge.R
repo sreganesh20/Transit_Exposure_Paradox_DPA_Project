@@ -1,7 +1,5 @@
 # CSP 571 — The Transit Exposure Paradox
 # Step 2: Join CTA daily station ridership (2024) to station geography.
-#
-# ---- 1. Locations and input checks -----------------------------------
 raw_dir <- file.path('data', 'raw')
 processed_dir <- file.path('data', 'processed')
 output_dir <- 'outputs'
