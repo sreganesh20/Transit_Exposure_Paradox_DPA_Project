@@ -4,7 +4,7 @@
 
 CSP 571 — Data Preparation and Analysis · Graduate course research project
 
-*Team*:Sre Ganesh Subramaniam Ramanathan(A20644895); Ananya Tippisetti(A20707957)
+*Team* : Sre Ganesh Subramaniam Ramanathan(A20644895); Ananya Tippisetti(A20707957)
 ## Overview
 
 Does adding transit mobility information improve spatial crime-count estimation, and does its value depend on the type of query being evaluated? This project integrates a historical UCI spatial query workload with 2024 Chicago crime observations, CTA station entries and municipal geography. It compares geometry-only predictors with mobility-augmented predictors and investigates how query distribution, geographic coverage, spatial overlap and training size influence predictive reliability.
