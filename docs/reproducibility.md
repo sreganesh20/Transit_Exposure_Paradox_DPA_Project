@@ -1,7 +1,9 @@
 # Reproducibility guide
 
 **CSP 571 — The Transit Exposure Paradox: Evaluating Mobility-Aware Spatial Query Reliability in Chicago**
+
 **Team:** Sre Ganesh Subramaniam Ramanathan(A20644895); Ananya Tippisetti(A20707957)
+
 This guide distinguishes verification of the reported results from regeneration of the original experiments. The recommended review workflow uses committed data, predictions and summaries; it does not train models. The implementation and historical execution records are based on main after PR #12 (`9bc1eaf19182a1668394abe719e6fda3f29f3143`), with documentation and standalone figure organization added subsequently.
 
 ## 1. Setup
