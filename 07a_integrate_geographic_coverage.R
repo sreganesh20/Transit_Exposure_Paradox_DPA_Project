@@ -1,6 +1,5 @@
 # CSP 571 - Transit Exposure Paradox
 # Step 7A: audit UCI coverage, integrate Task A, preserve Step 5 split.
-# Run from repository root. Requires sf. No model fitting in this step.
 if (!requireNamespace('sf', quietly = TRUE)) stop('Install sf first: install.packages("sf")')
 library(sf)
 sf_use_s2(FALSE)
