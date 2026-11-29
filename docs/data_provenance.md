@@ -1,6 +1,6 @@
 ﻿# Data provenance and preparation
 
-**Project:** The Transit Exposure Paradox â€” Evaluating Mobility-Aware Spatial Query Reliability in Chicago (CSP 571)
+**Project:** The Transit Exposure Paradox — Evaluating Mobility-Aware Spatial Query Reliability in Chicago (CSP 571)
 **Team:** Sre Ganesh Subramaniam Ramanathan(A20644895); Ananya Tippisetti(A20707957)
 
 ## 1. Source register
@@ -8,10 +8,10 @@
 | Source | Publisher / creator | Identifier | Role | Expected local input |
 |---|---|---|---|---|
 | [Query Analytics Workloads Dataset](https://doi.org/10.24432/C50W4C) | Christos Anagnostopoulos; UCI Machine Learning Repository | UCI 493 | Synthetic query geometry | `data/raw/uci_query_workloads.zip`, extracted under `data/raw/uci/` |
-| [Crimes â€“ 2001 to Present](https://data.cityofchicago.org/d/ijzp-q8t2) | City of Chicago / Chicago Police Department | `ijzp-q8t2` | Reported crime records, 2024 | `data/raw/chicago_crimes_2024.csv` |
-| [CTA â€“ Ridership â€“ 'L' Station Entries â€“ Daily Totals](https://data.cityofchicago.org/d/5neh-572f) | Chicago Transit Authority, via City of Chicago Data Portal | `5neh-572f` | Daily station entries, 2024 | `data/raw/cta_ridership.csv` |
-| [CTA â€“ System Information â€“ List of 'L' Stops](https://data.cityofchicago.org/d/8pix-ypme) | Chicago Transit Authority, via City of Chicago Data Portal | `8pix-ypme` | Station identification and geography | `data/raw/cta_stops.csv` |
-| [Boundaries â€“ City](https://data.cityofchicago.org/d/qqq8-j68g) | City of Chicago | `qqq8-j68g` | Municipal observation-jurisdiction proxy | `data/Boundaries_-_City_20261121.geojson` (committed) |
+| [Crimes – 2001 to Present](https://data.cityofchicago.org/d/ijzp-q8t2) | City of Chicago / Chicago Police Department | `ijzp-q8t2` | Reported crime records, 2024 | `data/raw/chicago_crimes_2024.csv` |
+| [CTA – Ridership – 'L' Station Entries – Daily Totals](https://data.cityofchicago.org/d/5neh-572f) | Chicago Transit Authority, via City of Chicago Data Portal | `5neh-572f` | Daily station entries, 2024 | `data/raw/cta_ridership.csv` |
+| [CTA – System Information – List of 'L' Stops](https://data.cityofchicago.org/d/8pix-ypme) | Chicago Transit Authority, via City of Chicago Data Portal | `8pix-ypme` | Station identification and geography | `data/raw/cta_stops.csv` |
+| [Boundaries – City](https://data.cityofchicago.org/d/qqq8-j68g) | City of Chicago | `qqq8-j68g` | Municipal observation-jurisdiction proxy | `data/Boundaries_-_City_20261121.geojson` (committed) |
 
 The source identifiers refer to official public datasets. Exact original raw-file download timestamps and checksums are not established by this document. The city boundary filename indicates 2026-11-21; it is not evidence that the geometry represents the 2024 boundary. The committed processed data and archived results are the reference snapshots for reproducing the reported findings. The sources are live resources and a later export may differ from the original inputs.
 
@@ -31,7 +31,7 @@ The [UCI documentation](https://archive.ics.uci.edu/dataset/493/query%2Banalytic
 | `Radius-Queries-Count.csv` | 10,000 | Center X, center Y, radius, count | Inspected, not used in final ML workload |
 | `Range-Queries-Aggregates.csv` | 200,000 | Optional row identifier, x, y, x_range, y_range, count, sum_, avg | Final rectangular source workload |
 
-The rectangular workload was selected to retain a large, consistent geometry family for augmentation. Its geometry uses center `(x, y)` and half-widths `x_range` and `y_range`: opposite extents are `x Â± x_range` and `y Â± y_range`. The source aggregates represent historical crime count, total arrests and average beat; their exact observation period is not established here. All three historical aggregates are retained for provenance but excluded from the final predictor whitelist.
+The rectangular workload was selected to retain a large, consistent geometry family for augmentation. Its geometry uses center `(x, y)` and half-widths `x_range` and `y_range`: opposite extents are `x ± x_range` and `y ± y_range`. The source aggregates represent historical crime count, total arrests and average beat; their exact observation period is not established here. All three historical aggregates are retained for provenance but excluded from the final predictor whitelist.
 
 ### Coordinate reference system (CRS)
 
@@ -39,7 +39,7 @@ The UCI documentation establishes the rectangle definition but does not explicit
 
 Steps 4B, 7A, 8A and 10B construct complete rectangles in that inferred native projection and transform the polygons to EPSG:26916 (NAD83 / UTM zone 16N, metres). They do not replace rotated transformed polygons with axis-aligned UTM bounding boxes. Native lengths are converted using 1200/3937 metres per US survey foot. Geographic crime and station coordinates enter as longitude/latitude in EPSG:4326.
 
-Step 10B reconstructs 200,000 UCI geometries and 426 CTA squares and compares them with the stored areas and centers. Maximum reported UCI area discrepancy is approximately 3.85e-12 kmÂ². This establishes consistency with the implemented geometry, not independent confirmation of the source CRS. See [geometry_validation.csv](../outputs/10b_spatial_overlap_full/geometry_validation.csv). The source CRS remains an explicit assumption.
+Step 10B reconstructs 200,000 UCI geometries and 426 CTA squares and compares them with the stored areas and centers. Maximum reported UCI area discrepancy is approximately 3.85e-12 km². This establishes consistency with the implemented geometry, not independent confirmation of the source CRS. See [geometry_validation.csv](../outputs/10b_spatial_overlap_full/geometry_validation.csv). The source CRS remains an explicit assumption.
 
 ## 3. Chicago crime preparation
 
@@ -94,14 +94,14 @@ These are numerical classifications rather than guarantees of reporting complete
 |---|---|
 | 01 | `outputs/uci_inventory.csv` |
 | 02 | `data/processed/cta_daily_ridership_2024.csv`, `cta_station_ridership_2024.csv` |
-| 03â€“04 | `data/processed/chicago_crimes_2024_clean.csv`, `station_crime_ridership_2024.csv`; ranking summaries in `outputs/` |
+| 03–04 | `data/processed/chicago_crimes_2024_clean.csv`, `station_crime_ridership_2024.csv`; ranking summaries in `outputs/` |
 | 04B | `data/processed/04b_spatial_query_workloads_2024.csv`, `04b_uci_range_queries_enriched_2024.csv` |
 | 05 | `data/processed/05_model_predictions_2024.csv`, `outputs/05_uci_spatial_split.csv` |
 | 06 | `data/processed/cta_geographic_coverage.csv` |
 | 07A | `data/processed/07a_coverage_aware_workloads_2024.csv` |
 | 08A | `data/processed/08_full_workload_2024.csv` |
-| 09Aâ€“09C | Archived full-scale model, statistical and learning-curve outputs |
-| 10Aâ€“10D | Integrity, geographic overlap, circular ranking and count-bias investigations |
+| 09A–09C | Archived full-scale model, statistical and learning-curve outputs |
+| 10A–10D | Integrity, geographic overlap, circular ranking and count-bias investigations |
 
 Step 08A reconstructs and augments all 200,000 rectangular source rows. The committed pilot validation reports zero mismatches over 16 fields for the original 800 UCI pilot queries. The expanded dataset preserves the original held-out center blocks and adds previously unused queries. No outcome-based zero-count exclusion is applied.
 
