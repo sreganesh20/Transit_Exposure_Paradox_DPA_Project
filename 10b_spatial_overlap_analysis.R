@@ -2,17 +2,6 @@
 # STEP 10B: SPATIAL OVERLAP AND TRANSFER ROBUSTNESS ANALYSIS
 # Transit Exposure Paradox - DPA Project
 # ============================================================
-#
-# Purpose:
-#   1. Reconstruct original UCI and CTA query geometries.
-#   2. Quantify geographic overlap with training queries.
-#   3. Quantify shared crime incidents.
-#   4. Examine spatial cross-validation overlap.
-#   5. Evaluate model performance by overlap category.
-#   6. Conduct station-weighted sensitivity analysis.
-#
-# This script does not retrain models or modify archived results.
-# ============================================================
 
 local({
   
