@@ -2,9 +2,30 @@
 
 ### Evaluating Mobility-Aware Spatial Query Reliability in Chicago
 
-CSP 571 — Data Preparation and Analysis · Graduate course research project
+Illinois Institute of Technology · CSP 571 — Data Preparation and Analysis · November–December 2026
 
-*Team* : Sre Ganesh Subramaniam Ramanathan(A20644895); Ananya Tippisetti(A20707957)
+**Team:** Sre Ganesh Subramaniam Ramanathan (Project Lead) and Ananya Tippisetti (Research Collaborator).
+
+**Focus:** Geospatial data engineering, statistical learning, workload transfer and model reliability.
+
+## Explore the project
+
+| Deliverable | Link |
+|---|---|
+| Research report | [PDF](Submission%20Docs/CSP571_FinalProjectReport_Sre_Ganesh_Ananaya_tippisetti.pdf) |
+| Presentation | [PowerPoint](Submission%20Docs/CSP571_FinalProjectPresentation_Sre_Ganesh_Ananaya_tippisetti.pptx) |
+| Recorded presentation | [MP4](Submission%20Docs/CSP571_FinalProjectRecording_Sre_Ganesh_Ananaya_tippisetti.mp4) |
+| Reproducible analysis | [R Markdown](Transit_Exposure_Paradox.Rmd) · [Rendered HTML (download and open locally)](Transit_Exposure_Paradox.html) |
+
+**At a glance:** 200,426 spatial queries · 36 fields · 29.90% lower random forest log MAE on CTA-centered queries after mobility augmentation.
+
+## Team contributions
+
+- **Ganesh — Project Lead:** Research direction and coordination, full-scale spatial workload augmentation, learning-curve experiments, repository documentation and final delivery.
+- **Ananya — Research Collaborator:** Model training, statistical evaluation and technical validation.
+
+The findings below are collective research outcomes.
+
 ## Overview
 
 Does adding transit mobility information improve spatial crime-count estimation, and does its value depend on the type of query being evaluated? This project integrates a historical UCI spatial query workload with 2024 Chicago crime observations, CTA station entries and municipal geography. It compares geometry-only predictors with mobility-augmented predictors and investigates how query distribution, geographic coverage, spatial overlap and training size influence predictive reliability.
